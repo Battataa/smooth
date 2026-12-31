@@ -191,9 +191,10 @@ fn draw_map_layer(ui: &mut Ui, right: Rect, state: NordConn, active_country: &st
     let (st, c) = (ui.st, ui.c);
     let ease = ease_out_cubic(pulse);
 
-    let map_clip = rect(right.x, right.y + 8.0, (right.w - 8.0).max(40.0), (right.h - 16.0).max(80.0));
+    let map_clip = right;
     let proj_rect = rect(right.x + 12.0, right.y + 68.0, (right.w - 26.0).max(40.0), (right.h - 162.0).max(80.0));
     ui.p.clip(map_clip);
+    let fade_layers = ui.p.push_edge_fade(map_clip, 38.0, 28.0, 26.0, 32.0);
 
     let land_fill = if c.dark { Color::WHITE.alpha(0.085) } else { Color::BLACK.alpha(0.075) };
     let coast_stroke = if c.dark { Color::WHITE.alpha(0.24) } else { Color::BLACK.alpha(0.20) };
@@ -382,6 +383,7 @@ fn draw_map_layer(ui: &mut Ui, right: Rect, state: NordConn, active_country: &st
         }
     }
 
+    ui.p.pop_layers(fade_layers);
     ui.p.unclip();
 }
 
